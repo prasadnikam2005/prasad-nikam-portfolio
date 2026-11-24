@@ -1,0 +1,78 @@
+import React from "react";
+import { profile } from "@/data/content";
+import { Heading } from "@/components/ui/Heading";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { GraduationCap, Code2, Users2, Presentation } from "lucide-react";
+
+export function About() {
+  const highlights = [
+    {
+      icon: <GraduationCap className="text-cyan" size={20} aria-hidden="true" />,
+      title: "Academic Foundation",
+      description:
+        "B.Tech CSE (AI & ML), VIIT Pune · 9.54 CGPA · 98.27 MHT-CET percentile.",
+    },
+    {
+      icon: <Code2 className="text-blue" size={20} aria-hidden="true" />,
+      title: "Software & AI Engineering",
+      description:
+        "Experience with Python, FastAPI, backend APIs, Groq LLM integrations and machine learning applications.",
+    },
+    {
+      icon: <Presentation className="text-violet" size={20} aria-hidden="true" />,
+      title: "Research Presentation",
+      description:
+        "Presented research on Hinglish sentiment analysis using Bi-LSTM at CSMA 2026.",
+    },
+    {
+      icon: <Users2 className="text-emerald" size={20} aria-hidden="true" />,
+      title: "Leadership & Entrepreneurship",
+      description:
+        "Google Student Ambassador program, AIMSS VIIT and Founder of EduPulse Guidance.",
+    },
+  ];
+
+  return (
+    <section id="about" className="border-t border-line py-20 bg-surface/30">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Heading
+          id="about-heading"
+          eyebrow="01 · BACKGROUND"
+          title="From Computer Science Fundamentals to Practical Software Engineering"
+          description="My academic foundation, engineering experience and journey of building practical technology solutions."
+        />
+
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_1fr] items-start">
+          {/* Left Column: Narrative paragraphs */}
+          <div className="space-y-4 text-sm sm:text-base text-mute leading-relaxed">
+            {profile.about.map((p, index) => (
+              <p key={index} className="text-left">
+                {p}
+              </p>
+            ))}
+          </div>
+
+          {/* Right Column: Highlights Cards */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {highlights.map((item) => (
+              <SpotlightCard
+                key={item.title}
+                className="flex h-full flex-col justify-start p-5 bg-surface-card/80 border-line hover:border-cyan/35"
+              >
+                <div className="mb-3 inline-flex self-start rounded-xl bg-surface p-2.5 border border-line">
+                  {item.icon}
+                </div>
+                <h3 className="text-sm sm:text-base font-medium text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs text-mute leading-relaxed">
+                  {item.description}
+                </p>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
