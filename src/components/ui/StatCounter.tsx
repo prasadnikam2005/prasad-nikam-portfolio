@@ -40,20 +40,20 @@ export function StatsBanner() {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
       className="mx-auto mt-12 sm:mt-16 max-w-6xl"
     >
-      <div className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface-card/70 p-5 sm:p-6 backdrop-blur-xl sm:grid-cols-3 lg:grid-cols-5 sm:gap-5 md:gap-6 shadow-xl shadow-black/20 hover:border-cyan/30 transition-all duration-300">
+      <div className="grid grid-cols-2 gap-3.5 sm:gap-5 rounded-2xl border border-line bg-surface-card/70 p-4 sm:p-6 backdrop-blur-xl sm:grid-cols-3 lg:grid-cols-5 md:gap-6 shadow-xl shadow-black/20 hover:border-cyan/30 transition-all duration-300">
         {stats.map((s, idx) => (
           <motion.div
             key={s.label}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.2 }}
-            className={`flex flex-col border-l-2 border-cyan/40 pl-3.5 py-1 ${
+            className={`flex flex-col border-l-2 border-cyan/40 pl-3 sm:pl-3.5 py-1 ${
               idx === stats.length - 1 ? "col-span-2 sm:col-span-1" : ""
             }`}
           >
-            <span className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-ink">
+            <span className="font-display text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-ink">
               {s.value}
             </span>
-            <span className="mt-1 text-xs font-medium text-mute leading-snug">
+            <span className="mt-1 text-[11px] sm:text-xs font-medium text-mute leading-snug">
               {s.label}
             </span>
           </motion.div>

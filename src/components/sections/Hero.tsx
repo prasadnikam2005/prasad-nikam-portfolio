@@ -47,11 +47,49 @@ const itemVariants = {
   },
 };
 
+function ProfilePhotoCard({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative mx-auto w-full ${className}`}>
+      {/* Ambient cyan/blue rim glow */}
+      <div className="absolute -inset-2.5 sm:-inset-3 rounded-[2.2rem] sm:rounded-[2.5rem] bg-gradient-to-tr from-blue/30 via-cyan/25 to-violet/30 blur-2xl opacity-80" />
+
+      {/* Main Portrait Glassmorphic Frame */}
+      <div className="relative aspect-[3.2/4] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-line-hover bg-surface-card/90 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan/50 hover:shadow-cyan/10">
+        <Image
+          src="/images/profile/prasad.jpg"
+          alt="Prasad Nikam — Computer Science & Engineering (AI & ML) Student"
+          fill
+          priority
+          sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 390px"
+          className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+        />
+
+        {/* Subtle dark gradient overlay at bottom for contrast and depth */}
+        <div className="absolute inset-x-0 bottom-0 h-28 sm:h-32 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
+
+        {/* Floating Badge inside bottom of photo */}
+        <div className="absolute inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3 rounded-xl sm:rounded-2xl border border-line/80 bg-surface-card/85 p-2.5 sm:p-3 backdrop-blur-xl shadow-lg">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-xs font-semibold text-ink">Prasad Nikam</div>
+              <div className="text-[10px] sm:text-[11px] font-mono text-cyan">B.Tech CSE (AI &amp; ML)</div>
+            </div>
+            <div className="flex items-center gap-1 rounded-lg border border-cyan/30 bg-cyan/10 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-mono text-cyan font-bold">
+              <Award size={12} />
+              <span>9.54 CGPA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
   return (
-    <section id="home" className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
-      {/* 3D WebGL Canvas Layer - Full hero interactive 3D backdrop */}
-      <div className="absolute inset-0 -z-10 h-full w-full pointer-events-none opacity-85">
+    <section id="home" className="relative pt-20 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      {/* 3D WebGL Canvas Layer - Full hero interactive 3D backdrop (calibrated opacity for mobile readability) */}
+      <div className="absolute inset-0 -z-10 h-full w-full pointer-events-none opacity-30 sm:opacity-55 lg:opacity-85">
         <HeroScene />
       </div>
 
@@ -90,17 +128,25 @@ export function Hero() {
             {/* Main Headline */}
             <motion.h1
               variants={itemVariants}
-              className="mt-3 font-display text-3xl leading-[1.15] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12] text-ink font-normal tracking-tight"
+              className="mt-3 font-display text-3xl leading-[1.18] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12] text-ink font-normal tracking-tight"
             >
               Building Software.{" "}
               <span className="gradient-text font-medium">Solving Problems.</span>{" "}
               Applying AI.
             </motion.h1>
 
+            {/* MOBILE ONLY PORTRAIT CARD: Prominently featured right near top */}
+            <motion.div
+              variants={itemVariants}
+              className="my-6 block lg:hidden"
+            >
+              <ProfilePhotoCard className="max-w-[260px] sm:max-w-[300px]" />
+            </motion.div>
+
             {/* Professional Description */}
             <motion.p
               variants={itemVariants}
-              className="mt-5 text-sm sm:text-base lg:text-lg text-mute leading-relaxed max-w-2xl"
+              className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-mute leading-relaxed max-w-2xl"
             >
               Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Vishwakarma Institute of Information Technology, Pune. Experienced in developing software applications, Python backend services, machine learning solutions, LLM integrations and data-driven applications.
             </motion.p>
@@ -178,44 +224,14 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* RIGHT: Prominent, High-Resolution Profile Photograph with Glassmorphic 3D Card */}
+          {/* DESKTOP ONLY RIGHT COLUMN: Prominent, High-Resolution Profile Photograph with Glassmorphic 3D Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[390px]"
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] as const }}
+            className="hidden lg:block relative mx-auto w-full max-w-[390px]"
           >
-            {/* Ambient cyan/blue rim glow */}
-            <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-blue/25 via-cyan/20 to-violet/25 blur-2xl opacity-80" />
-
-            {/* Main Portrait Glassmorphic Frame */}
-            <div className="relative aspect-[3.2/4] w-full overflow-hidden rounded-3xl border border-line-hover bg-surface-card/90 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan/50 hover:shadow-cyan/10">
-              <Image
-                src="/images/profile/prasad.jpg"
-                alt="Prasad Nikam — Computer Science & Engineering (AI & ML) Student"
-                fill
-                priority
-                sizes="(max-width: 640px) 320px, (max-width: 1024px) 360px, 390px"
-                className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-              />
-
-              {/* Subtle dark gradient overlay at bottom for contrast and depth */}
-              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
-
-              {/* Floating Badge inside bottom of photo */}
-              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-line/80 bg-surface-card/85 p-3 backdrop-blur-xl shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="text-xs font-semibold text-ink">Prasad Nikam</div>
-                    <div className="text-[11px] font-mono text-cyan">B.Tech CSE (AI &amp; ML)</div>
-                  </div>
-                  <div className="flex items-center gap-1 rounded-lg border border-cyan/30 bg-cyan/10 px-2.5 py-1 text-[11px] font-mono text-cyan font-bold">
-                    <Award size={12} />
-                    <span>9.54 CGPA</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ProfilePhotoCard />
           </motion.div>
         </div>
 

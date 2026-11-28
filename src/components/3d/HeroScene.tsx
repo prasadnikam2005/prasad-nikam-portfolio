@@ -54,10 +54,13 @@ export function HeroScene() {
     // ROOT 3D GROUP
     const mainGroup = new THREE.Group();
     // Offset on desktop so it creates an impressive backdrop around the portrait
+    // On mobile, scale down and push deeper so it never collides with or obscures text
     if (width >= 1024) {
       mainGroup.position.set(2.4, 0.2, -0.5);
+      mainGroup.scale.set(1, 1, 1);
     } else {
-      mainGroup.position.set(0, 0, -1.0);
+      mainGroup.position.set(0, 0.8, -3.8);
+      mainGroup.scale.set(0.55, 0.55, 0.55);
     }
     scene.add(mainGroup);
 
@@ -117,7 +120,7 @@ export function HeroScene() {
     const nodeGroup = new THREE.Group();
     mainGroup.add(nodeGroup);
 
-    const nodeSphereGeo = new THREE.SphereGeometry(0.045, 12, 12);
+    const nodeSphereGeo = new THREE.SphereGeometry(0.026, 12, 12);
     const nodeSphereMat = new THREE.MeshBasicMaterial({
       color: 0x38bdf8,
     });
@@ -235,8 +238,10 @@ export function HeroScene() {
 
       if (width >= 1024) {
         mainGroup.position.set(2.4, 0.2, -0.5);
+        mainGroup.scale.set(1, 1, 1);
       } else {
-        mainGroup.position.set(0, 0, -1.0);
+        mainGroup.position.set(0, 0.8, -3.8);
+        mainGroup.scale.set(0.55, 0.55, 0.55);
       }
     };
 
