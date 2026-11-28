@@ -6,22 +6,35 @@ interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
   spotlightColor?: string;
+  tilt?: boolean;
 }
 
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(6, 182, 212, 0.12)",
+  spotlightColor = "rgba(56, 189, 248, 0.14)",
+  tilt = true,
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState(0);
+  const [transform, setTransform] = useState("");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!divRef.current || isFocused) return;
+    if (!divRef.current) return;
     const rect = divRef.current.getBoundingClientRect();
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setPosition({ x, y });
+
+    if (tilt && !isFocused) {
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -5.5; // Max 5.5 deg
+      const rotateY = ((x - centerX) / centerX) * 5.5;
+      setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.012, 1.012, 1.012)`);
+    }
   };
 
   const handleFocus = () => {
@@ -32,6 +45,7 @@ export function SpotlightCard({
   const handleBlur = () => {
     setIsFocused(false);
     setOpacity(0);
+    setTransform("");
   };
 
   const handleMouseEnter = () => {
@@ -40,6 +54,7 @@ export function SpotlightCard({
 
   const handleMouseLeave = () => {
     setOpacity(0);
+    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
   };
 
   return (
@@ -50,13 +65,18 @@ export function SpotlightCard({
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-2xl border border-line bg-surface-card p-6 transition-all duration-300 hover:border-cyan/35 hover:shadow-lg hover:shadow-cyan/5 ${className}`}
+      style={{
+        transform: transform || undefined,
+        transition: transform ? "transform 0.12s ease-out" : "transform 0.4s ease-out, border-color 0.28s ease, box-shadow 0.28s ease",
+        transformStyle: "preserve-3d",
+      }}
+      className={`relative overflow-hidden rounded-2xl border border-line bg-surface-card p-6 transition-all duration-300 hover:border-cyan/40 hover:shadow-xl hover:shadow-cyan/5 ${className}`}
     >
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
         style={{
           opacity,
-          background: `radial-gradient(450px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 80%)`,
+          background: `radial-gradient(500px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 80%)`,
         }}
       />
       <div className="relative z-10">{children}</div>

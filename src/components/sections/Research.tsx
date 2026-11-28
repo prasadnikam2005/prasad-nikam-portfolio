@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 import { research } from "@/data/content";
 import { Heading } from "@/components/ui/Heading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -11,10 +14,7 @@ import {
   Layers,
   Cpu,
   Network,
-  ExternalLink,
-  BookOpen,
   MapPin,
-  Bot,
   MessageSquare,
 } from "lucide-react";
 
@@ -77,17 +77,30 @@ export function Research() {
   ];
 
   return (
-    <section id="research" className="border-t border-line py-20 bg-surface/30">
+    <section id="research" className="border-t border-line py-20 bg-surface/30 relative">
       <div className="mx-auto max-w-6xl px-5">
-        <Heading
-          id="research-heading"
-          eyebrow="05 · RESEARCH"
-          title="Academic Research &amp; Conference Presentation"
-          description="Exploring deep learning architectures and natural language processing techniques for code-mixed language understanding and sentiment classification."
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <Heading
+            id="research-heading"
+            eyebrow="05 · RESEARCH"
+            title="Academic Research &amp; Conference Presentation"
+            description="Exploring deep learning architectures and natural language processing techniques for code-mixed language understanding and sentiment classification."
+          />
+        </motion.div>
 
-        <div className="mt-10">
-          <SpotlightCard className="p-6 sm:p-10 border-cyan/20">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mt-10"
+        >
+          <SpotlightCard tilt={false} className="p-6 sm:p-10 border-cyan/30 bg-surface-card/85 shadow-2xl">
             {/* Top Tag Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
               <div className="flex flex-wrap items-center gap-2">
@@ -101,7 +114,7 @@ export function Research() {
                 </span>
               </div>
 
-              <div className="text-xs font-mono text-cyan">
+              <div className="text-xs font-mono text-cyan font-medium">
                 {research.domain}
               </div>
             </div>
@@ -150,7 +163,7 @@ export function Research() {
                 {challenges.map((c, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 rounded-lg border border-line bg-surface p-3 text-xs text-mute"
+                    className="flex items-start gap-2.5 rounded-lg border border-line bg-surface p-3 text-xs text-mute transition hover:border-cyan/40 hover:text-ink"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-cyan shrink-0 mt-1.5" />
                     <span>{c}</span>
@@ -176,7 +189,7 @@ export function Research() {
                 {methodologySteps.map((step) => (
                   <div
                     key={step.num}
-                    className="rounded-xl border border-line bg-surface p-4 transition hover:border-cyan/30 flex flex-col justify-between"
+                    className="rounded-xl border border-line bg-surface p-4 transition-all duration-200 hover:border-cyan/40 hover:scale-[1.02] flex flex-col justify-between"
                   >
                     <div>
                       <span className="font-mono text-xs font-bold text-cyan">
@@ -208,7 +221,7 @@ export function Research() {
               </p>
 
               {/* Visual Architecture Flow */}
-              <div className="mt-6 rounded-2xl border border-line bg-[#040816] p-5 sm:p-7">
+              <div className="mt-6 rounded-2xl border border-line bg-[#040816]/90 p-5 sm:p-7 backdrop-blur-md">
                 <div className="mx-auto max-w-xl space-y-3 text-xs font-mono">
                   {/* Step 1: Input */}
                   <div className="rounded-xl border border-line bg-surface-card p-3 text-center">
@@ -247,7 +260,7 @@ export function Research() {
                   </div>
 
                   {/* Step 4: Bi-LSTM Core */}
-                  <div className="rounded-xl border-2 border-cyan/40 bg-surface-card p-4 shadow-lg shadow-cyan/5">
+                  <div className="rounded-xl border-2 border-cyan/40 bg-surface-card p-4 shadow-lg shadow-cyan/10">
                     <div className="text-center font-bold text-cyan text-xs">
                       Bidirectional LSTM Sequence Modeling
                     </div>
@@ -309,7 +322,7 @@ export function Research() {
                 {contributions.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 rounded-lg border border-line bg-surface p-3 text-xs text-mute"
+                    className="flex items-start gap-2.5 rounded-lg border border-line bg-surface p-3 text-xs text-mute transition hover:border-cyan/40 hover:text-ink"
                   >
                     <CheckCircle2 size={14} className="text-cyan shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{item}</span>
@@ -330,7 +343,7 @@ export function Research() {
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {technologies.map((t) => (
-                  <Badge key={t} variant="default" className="text-xs">
+                  <Badge key={t} variant="default" className="text-xs py-1 px-2.5 bg-surface hover:border-cyan/40 hover:text-cyan transition-all">
                     {t}
                   </Badge>
                 ))}
@@ -338,7 +351,7 @@ export function Research() {
             </div>
 
             {/* 6. Dedicated Conference Presentation Card */}
-            <div className="mt-10 rounded-2xl border border-line bg-surface p-6 sm:p-7">
+            <div className="mt-10 rounded-2xl border border-line bg-surface/90 p-6 sm:p-7 shadow-lg">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <div className="inline-flex items-center gap-1.5 rounded-full border border-violet/30 bg-violet/10 px-3 py-1 text-xs font-mono text-violet">
@@ -368,7 +381,7 @@ export function Research() {
               </p>
             </div>
           </SpotlightCard>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

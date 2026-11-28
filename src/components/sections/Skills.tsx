@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 import { skills } from "@/data/content";
 import { Heading } from "@/components/ui/Heading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -6,7 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Code2, Server, Cpu, Sparkles, Database, ShieldCheck } from "lucide-react";
 
 export function Skills() {
-  const getCategoryConfig = (group: string, index: number) => {
+  const getCategoryConfig = (group: string) => {
     switch (group) {
       case "Programming Languages":
         return {
@@ -54,85 +57,106 @@ export function Skills() {
   };
 
   return (
-    <section id="skills" className="border-t border-line py-20">
+    <section id="skills" className="border-t border-line py-20 relative">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Heading
-          id="skills-heading"
-          eyebrow="02 · CAPABILITIES"
-          title="Technical Skills &amp; Stack"
-          description="Technologies, frameworks, and tooling applied across software engineering, backend systems, machine learning pipelines, and data analytics."
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <Heading
+            id="skills-heading"
+            eyebrow="02 · CAPABILITIES"
+            title="Technical Skills &amp; Stack"
+            description="Technologies, frameworks, and tooling applied across software engineering, backend systems, machine learning pipelines, and data analytics."
+          />
+        </motion.div>
 
-        {/* 6-Card Grid: 3 cols on desktop, 2 cols on tablet, 1 col on mobile */}
+        {/* 6-Card Grid with 3D Tilt */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((category, index) => {
-            const config = getCategoryConfig(category.group, index);
+            const config = getCategoryConfig(category.group);
 
             return (
-              <SpotlightCard
+              <motion.div
                 key={category.group}
-                className={`flex h-full flex-col justify-between p-6 bg-surface-card/80 transition duration-300 ${config.accentBorder}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
               >
-                <div>
-                  {/* Card Header with Icon & Category Badge */}
-                  <div className="flex items-center justify-between border-b border-line pb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="rounded-xl bg-surface p-2 border border-line">
-                        {config.icon}
+                <SpotlightCard
+                  tilt={true}
+                  className={`flex h-full flex-col justify-between p-6 bg-surface-card/80 transition-all duration-300 ${config.accentBorder} hover:border-cyan/40 hover:shadow-xl hover:shadow-cyan/5`}
+                >
+                  <div>
+                    {/* Card Header with Icon & Category Badge */}
+                    <div className="flex items-center justify-between border-b border-line pb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="rounded-xl bg-surface p-2 border border-line">
+                          {config.icon}
+                        </div>
+                        <h3 className="text-base font-medium text-ink">
+                          {category.group}
+                        </h3>
                       </div>
-                      <h3 className="text-base font-medium text-ink">
-                        {category.group}
-                      </h3>
+                      <span className="text-[10px] font-mono text-mute uppercase tracking-wider">
+                        {config.tag}
+                      </span>
                     </div>
-                    <span className="text-[10px] font-mono text-mute uppercase tracking-wider">
-                      {config.tag}
-                    </span>
+
+                    {/* Skill Chips */}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {category.items.map((item) => {
+                        const isFoundational =
+                          item.includes("Basic") || item.includes("Fundamentals");
+
+                        return isFoundational ? (
+                          <span
+                            key={item}
+                            className="inline-flex items-center gap-1 rounded-full border border-dashed border-line/80 bg-surface/50 px-3 py-1 text-xs text-mute transition hover:text-ink hover:border-cyan/40 hover:scale-105"
+                            title="Foundational / Academic Exposure"
+                          >
+                            <span className="h-1 w-1 rounded-full bg-slate-500" />
+                            <span>{item}</span>
+                          </span>
+                        ) : (
+                          <Badge
+                            key={item}
+                            variant="default"
+                            className="text-xs py-1 px-3 bg-surface border-line text-ink hover:border-cyan/50 hover:text-cyan hover:scale-105 transition-all duration-200"
+                          >
+                            {item}
+                          </Badge>
+                        );
+                      })}
+                    </div>
                   </div>
 
-                  {/* Skill Chips */}
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {category.items.map((item) => {
-                      const isFoundational =
-                        item.includes("Basic") || item.includes("Fundamentals");
-
-                      return isFoundational ? (
-                        <span
-                          key={item}
-                          className="inline-flex items-center gap-1 rounded-full border border-dashed border-line/80 bg-surface/50 px-3 py-1 text-xs text-mute transition hover:text-ink hover:border-cyan/40"
-                          title="Foundational / Academic Exposure"
-                        >
-                          <span className="h-1 w-1 rounded-full bg-slate-500" />
-                          <span>{item}</span>
-                        </span>
-                      ) : (
-                        <Badge
-                          key={item}
-                          variant="default"
-                          className="text-xs py-1 px-3 bg-surface border-line text-ink hover:border-cyan/40 hover:text-cyan transition"
-                        >
-                          {item}
-                        </Badge>
-                      );
-                    })}
+                  {/* Subtext note for practical scope */}
+                  <div className="mt-5 border-t border-line/50 pt-3 text-[11px] font-mono text-mute flex items-center justify-between">
+                    <span>{category.items.length} verified technologies</span>
+                    {index < 2 && (
+                      <span className="text-cyan text-[10px] font-medium">Core Stack</span>
+                    )}
                   </div>
-                </div>
-
-                {/* Subtext note for practical scope */}
-                <div className="mt-5 border-t border-line/50 pt-3 text-[11px] font-mono text-mute flex items-center justify-between">
-                  <span>{category.items.length} verified technologies</span>
-                  {index < 2 && (
-                    <span className="text-cyan text-[10px] font-medium">Core Stack</span>
-                  )}
-                </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </motion.div>
             );
           })}
         </div>
 
         {/* Legend / Evidence Note */}
-        <div className="mt-10 rounded-2xl border border-line bg-surface-card/40 p-4 text-center text-xs text-mute leading-relaxed max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mt-10 rounded-2xl border border-line bg-surface-card/40 p-4 text-center text-xs text-mute leading-relaxed max-w-3xl mx-auto backdrop-blur-sm"
+        >
           Every technology listed above is grounded in practical industry projects, verified academic coursework, published research presentations, or hands-on software implementations.
-        </div>
+        </motion.div>
       </div>
     </section>
   );

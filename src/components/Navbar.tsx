@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download, Mail } from "lucide-react";
 
 const links = [
@@ -21,10 +22,10 @@ export default function Navbar({ resume }: { resume: boolean }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 25);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,7 +35,7 @@ export default function Navbar({ resume }: { resume: boolean }) {
           }
         });
       },
-      { rootMargin: "-40% 0px -50% 0px" }
+      { rootMargin: "-35% 0px -50% 0px" }
     );
 
     links.forEach((l) => {
@@ -50,15 +51,17 @@ export default function Navbar({ resume }: { resume: boolean }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-line bg-surface/80 backdrop-blur-md shadow-lg shadow-black/20"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled ? "py-2 sm:py-3" : "py-4 sm:py-5"
       }`}
     >
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5"
+        className={`mx-auto flex h-14 max-w-6xl items-center justify-between px-5 transition-all duration-300 ${
+          scrolled
+            ? "rounded-2xl border border-line/80 bg-surface/85 shadow-2xl shadow-black/40 backdrop-blur-xl"
+            : "bg-transparent"
+        }`}
       >
         {/* Brand Logo */}
         <a
@@ -66,28 +69,33 @@ export default function Navbar({ resume }: { resume: boolean }) {
           className="group flex items-center font-display text-xl tracking-tight text-ink"
         >
           <span>Prasad</span>
-          <span className="text-cyan transition-transform group-hover:scale-125">.</span>
+          <span className="text-cyan transition-transform duration-300 group-hover:scale-150">.</span>
           <span>Nikam</span>
         </a>
 
         {/* Desktop Navigation Links */}
-        <ul className="hidden items-center gap-6 text-xs font-medium tracking-wide lg:flex">
+        <ul className="hidden items-center gap-1 text-xs font-medium tracking-wide lg:flex">
           {links.map((l) => {
             const id = l.href.replace("#", "");
             const isActive = active === id;
 
             return (
-              <li key={l.name}>
+              <li key={l.name} className="relative">
                 <a
                   href={`/${l.href}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`transition-colors py-1 ${
-                    isActive
-                      ? "text-cyan font-semibold border-b border-cyan"
-                      : "text-mute hover:text-ink"
+                  className={`relative z-10 px-3 py-1.5 transition-colors duration-200 block rounded-full ${
+                    isActive ? "text-cyan font-semibold" : "text-mute hover:text-ink"
                   }`}
                 >
                   {l.name}
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-cyan/10 border border-cyan/30"
+                    />
+                  )}
                 </a>
               </li>
             );
@@ -100,7 +108,7 @@ export default function Navbar({ resume }: { resume: boolean }) {
             <a
               href="/resume/Prasad_Nikam_Resume.pdf"
               download
-              className="hidden items-center gap-1.5 rounded-full bg-blue px-4 py-2 text-xs font-medium text-white shadow-md shadow-blue/20 transition hover:bg-blue/90 sm:flex"
+              className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-blue to-cyan px-4 py-2 text-xs font-medium text-slate-950 shadow-md shadow-cyan/20 transition hover:shadow-lg hover:shadow-cyan/30 hover:scale-[1.02] active:scale-[0.98] sm:flex"
             >
               <Download size={13} aria-hidden />
               <span>Resume</span>
@@ -116,7 +124,7 @@ export default function Navbar({ resume }: { resume: boolean }) {
           )}
 
           <button
-            className="rounded-lg p-2 text-mute hover:bg-surface-card hover:text-ink lg:hidden"
+            className="rounded-xl border border-line/60 bg-surface-card/80 p-2 text-mute hover:border-cyan/40 hover:text-ink lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -128,49 +136,56 @@ export default function Navbar({ resume }: { resume: boolean }) {
       </nav>
 
       {/* Mobile Drawer */}
-      {open && (
-        <div
-          id="mobile-menu"
-          className="border-b border-line bg-surface-card/95 px-6 py-4 backdrop-blur-xl lg:hidden"
-        >
-          <ul className="space-y-3">
-            {links.map((l) => (
-              <li key={l.name}>
-                <a
-                  href={`/${l.href}`}
-                  onClick={() => setOpen(false)}
-                  className="block py-1.5 text-sm font-medium text-mute hover:text-cyan"
-                >
-                  {l.name}
-                </a>
-              </li>
-            ))}
-            {resume ? (
-              <li className="pt-2">
-                <a
-                  href="/resume/Prasad_Nikam_Resume.pdf"
-                  download
-                  className="flex items-center gap-2 py-2 text-sm font-medium text-cyan"
-                >
-                  <Download size={15} />
-                  <span>Download Resume (PDF)</span>
-                </a>
-              </li>
-            ) : (
-              <li className="pt-2">
-                <a
-                  href="/#contact"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 py-2 text-sm font-medium text-cyan"
-                >
-                  <Mail size={15} />
-                  <span>Contact Me</span>
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="mx-4 mt-2 rounded-2xl border border-line bg-surface-card/95 p-5 shadow-2xl backdrop-blur-2xl lg:hidden"
+          >
+            <ul className="space-y-2">
+              {links.map((l) => (
+                <li key={l.name}>
+                  <a
+                    href={`/${l.href}`}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-mute transition hover:bg-surface hover:text-cyan"
+                  >
+                    {l.name}
+                  </a>
+                </li>
+              ))}
+              {resume ? (
+                <li className="pt-2 border-t border-line/60">
+                  <a
+                    href="/resume/Prasad_Nikam_Resume.pdf"
+                    download
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2 rounded-lg bg-cyan/10 px-3 py-2.5 text-sm font-medium text-cyan border border-cyan/30"
+                  >
+                    <Download size={15} />
+                    <span>Download Resume (PDF)</span>
+                  </a>
+                </li>
+              ) : (
+                <li className="pt-2 border-t border-line/60">
+                  <a
+                    href="/#contact"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium text-cyan"
+                  >
+                    <Mail size={15} />
+                    <span>Contact Me</span>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

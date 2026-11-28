@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 import { experience } from "@/data/content";
 import { Heading } from "@/components/ui/Heading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -16,14 +19,21 @@ import {
 
 export function Experience() {
   return (
-    <section id="experience" className="border-t border-line py-20">
+    <section id="experience" className="border-t border-line py-20 relative">
       <div className="mx-auto max-w-6xl px-5">
-        <Heading
-          id="experience-heading"
-          eyebrow="04 · TRACK RECORD"
-          title="Work &amp; Industry Experience"
-          description="Practical experience through industry-sponsored projects and technical development, spanning backend engineering, AI-powered applications, machine learning and database-driven software systems."
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <Heading
+            id="experience-heading"
+            eyebrow="04 · TRACK RECORD"
+            title="Work &amp; Industry Experience"
+            description="Practical experience through industry-sponsored projects and technical development, spanning backend engineering, AI-powered applications, machine learning and database-driven software systems."
+          />
+        </motion.div>
 
         <div className="relative mt-12 pl-6 md:pl-10">
           {/* Vertical timeline rule line */}
@@ -34,11 +44,18 @@ export function Experience() {
               const isFirst = index === 0;
 
               return (
-                <div key={e.org} className="relative">
+                <motion.div
+                  key={e.org}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="relative"
+                >
                   {/* Timeline indicator node */}
                   <div
-                    className={`absolute -left-[27px] md:-left-[35px] top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-surface ${
-                      isFirst ? "border-cyan shadow-sm shadow-cyan/50" : "border-line"
+                    className={`absolute -left-[27px] md:-left-[35px] top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-surface transition-all duration-300 ${
+                      isFirst ? "border-cyan shadow-md shadow-cyan/50" : "border-line"
                     }`}
                   >
                     <span
@@ -48,7 +65,7 @@ export function Experience() {
                     />
                   </div>
 
-                  <SpotlightCard className="p-6 md:p-8">
+                  <SpotlightCard tilt={true} className="p-6 md:p-8 bg-surface-card/85 hover:border-cyan/40">
                     {/* Header: Role, Org & Period */}
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div>
@@ -131,7 +148,7 @@ export function Experience() {
                               href={lnk.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className={`inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-mute transition ${highlightClass}`}
+                              className={`inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-mute transition hover:scale-105 ${highlightClass}`}
                             >
                               <Icon size={12} />
                               <span>{lnk.label}</span>
@@ -142,7 +159,7 @@ export function Experience() {
                       </div>
                     )}
                   </SpotlightCard>
-                </div>
+                </motion.div>
               );
             })}
           </div>

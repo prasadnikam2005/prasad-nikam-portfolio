@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 
 interface StatItem {
   value: string;
@@ -30,11 +33,19 @@ const stats: StatItem[] = [
 
 export function StatsBanner() {
   return (
-    <div className="mx-auto mt-12 sm:mt-16 max-w-6xl">
-      <div className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface-card/70 p-5 sm:p-6 backdrop-blur-md sm:grid-cols-3 lg:grid-cols-5 sm:gap-5 md:gap-6">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
+      className="mx-auto mt-12 sm:mt-16 max-w-6xl"
+    >
+      <div className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface-card/70 p-5 sm:p-6 backdrop-blur-xl sm:grid-cols-3 lg:grid-cols-5 sm:gap-5 md:gap-6 shadow-xl shadow-black/20 hover:border-cyan/30 transition-all duration-300">
         {stats.map((s, idx) => (
-          <div
+          <motion.div
             key={s.label}
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2 }}
             className={`flex flex-col border-l-2 border-cyan/40 pl-3.5 py-1 ${
               idx === stats.length - 1 ? "col-span-2 sm:col-span-1" : ""
             }`}
@@ -45,9 +56,9 @@ export function StatsBanner() {
             <span className="mt-1 text-xs font-medium text-mute leading-snug">
               {s.label}
             </span>
-          </div>
+          </motion.div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

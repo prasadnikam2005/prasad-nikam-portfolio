@@ -1,7 +1,20 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Download, Github, Linkedin, Mail, MapPin, Sparkles, Award } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { StatsBanner } from "@/components/ui/StatCounter";
+
+// Dynamic import of 3D Scene with ssr: false for fast initial paint and clean WebGL execution
+const HeroScene = dynamic(
+  () => import("@/components/3d/HeroScene").then((mod) => mod.HeroScene),
+  {
+    ssr: false,
+    loading: () => null,
+  }
+);
 
 const heroSkills = [
   "Python",
@@ -14,15 +27,48 @@ const heroSkills = [
   "Data Analytics",
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
+  },
+};
+
 export function Hero() {
   return (
-    <section id="home" className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+    <section id="home" className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      {/* 3D WebGL Canvas Layer - Full hero interactive 3D backdrop */}
+      <div className="absolute inset-0 -z-10 h-full w-full pointer-events-none opacity-85">
+        <HeroScene />
+      </div>
+
+      {/* Subtle radial ambient lighting behind content */}
+      <div className="pointer-events-none absolute left-1/2 top-1/4 -translate-x-1/2 h-[550px] w-[900px] rounded-full bg-gradient-to-tr from-cyan/8 via-blue/8 to-violet/8 blur-[140px] -z-10" />
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
           {/* LEFT: Information & Positioning */}
-          <div className="flex flex-col">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col"
+          >
             {/* Availability Badge & Location */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <Badge variant="emerald" dot className="text-[11px] sm:text-xs">
                 Open to Software Engineering &amp; Technology Opportunities
               </Badge>
@@ -30,68 +76,78 @@ export function Hero() {
                 <MapPin size={13} className="text-cyan shrink-0" aria-hidden="true" />
                 <span>Pune, Maharashtra, India</span>
               </span>
-            </div>
+            </motion.div>
 
             {/* Small Introduction */}
-            <p className="mt-5 text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.2em] text-cyan">
-              HELLO, I&apos;M PRASAD NIKAM
-            </p>
+            <motion.p
+              variants={itemVariants}
+              className="mt-5 text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.2em] text-cyan flex items-center gap-2"
+            >
+              <Sparkles size={14} className="text-cyan animate-pulse" />
+              <span>HELLO, I&apos;M PRASAD NIKAM</span>
+            </motion.p>
 
             {/* Main Headline */}
-            <h1 className="mt-3 font-display text-3xl leading-[1.15] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12] text-ink font-normal tracking-tight">
+            <motion.h1
+              variants={itemVariants}
+              className="mt-3 font-display text-3xl leading-[1.15] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12] text-ink font-normal tracking-tight"
+            >
               Building Software.{" "}
               <span className="gradient-text font-medium">Solving Problems.</span>{" "}
               Applying AI.
-            </h1>
+            </motion.h1>
 
             {/* Professional Description */}
-            <p className="mt-5 text-sm sm:text-base lg:text-lg text-mute leading-relaxed max-w-2xl">
+            <motion.p
+              variants={itemVariants}
+              className="mt-5 text-sm sm:text-base lg:text-lg text-mute leading-relaxed max-w-2xl"
+            >
               Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Vishwakarma Institute of Information Technology, Pune. Experienced in developing software applications, Python backend services, machine learning solutions, LLM integrations and data-driven applications.
-            </p>
+            </motion.p>
 
             {/* Technical Skill Chips */}
-            <div className="mt-6">
+            <motion.div variants={itemVariants} className="mt-6">
               <div className="flex flex-wrap gap-2">
                 {heroSkills.map((skill) => (
                   <Badge
                     key={skill}
                     variant="default"
-                    className="text-xs py-1 px-3 bg-surface-card/80 border-line text-ink hover:border-cyan/40 hover:text-cyan transition"
+                    className="text-xs py-1 px-3 bg-surface-card/90 border-line text-ink hover:border-cyan/50 hover:text-cyan hover:scale-105 transition-all duration-200"
                   >
                     {skill}
                   </Badge>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* CTA Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
+            <motion.div variants={itemVariants} className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
               <a
                 href="/#projects"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white shadow-lg shadow-blue/25 transition hover:bg-blue/90 hover:scale-[1.02] active:scale-[0.98]"
+                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-blue to-cyan px-6 py-3.5 text-sm font-medium text-slate-950 shadow-lg shadow-cyan/25 transition-all duration-200 hover:shadow-cyan/40 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Explore My Work</span>
-                <ArrowRight size={15} aria-hidden="true" />
+                <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </a>
 
               <a
                 href="/resume/Prasad_Nikam_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface-card px-5 py-3 text-sm font-medium text-mute transition hover:border-cyan/40 hover:text-cyan active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface-card px-5 py-3.5 text-sm font-medium text-mute transition-all duration-200 hover:border-cyan/40 hover:text-cyan hover:bg-surface-hover active:scale-[0.98]"
               >
                 <Download size={15} aria-hidden="true" />
                 <span>Download Resume</span>
               </a>
-            </div>
+            </motion.div>
 
             {/* Social Links */}
-            <div className="mt-8 flex items-center gap-5 text-mute">
+            <motion.div variants={itemVariants} className="mt-8 flex items-center gap-5 text-mute">
               <a
                 href="https://github.com/prasadnikam2005"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-cyan"
+                className="transition hover:text-cyan hover:scale-110"
                 aria-label="GitHub profile"
               >
                 <Github size={20} />
@@ -100,14 +156,14 @@ export function Hero() {
                 href="https://www.linkedin.com/in/prasad-nikam-a968a3290/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-cyan"
+                className="transition hover:text-cyan hover:scale-110"
                 aria-label="LinkedIn profile"
               >
                 <Linkedin size={20} />
               </a>
               <a
                 href="mailto:prashunikam2005@gmail.com"
-                className="transition hover:text-cyan"
+                className="transition hover:text-cyan hover:scale-110"
                 aria-label="Send Email"
               >
                 <Mail size={20} />
@@ -119,28 +175,48 @@ export function Hero() {
               >
                 prashunikam2005@gmail.com
               </a>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          {/* RIGHT: Actual Profile Photograph */}
-          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[370px]">
-            {/* Subtle ambient rim glow behind photograph */}
-            <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-blue/20 via-cyan/15 to-violet/20 blur-xl opacity-75" />
+          {/* RIGHT: Prominent, High-Resolution Profile Photograph with Glassmorphic 3D Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[390px]"
+          >
+            {/* Ambient cyan/blue rim glow */}
+            <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-blue/25 via-cyan/20 to-violet/25 blur-2xl opacity-80" />
 
-            {/* Photograph Container */}
-            <div className="relative aspect-[3.2/4] overflow-hidden rounded-2xl sm:rounded-3xl border border-line-hover bg-surface-card shadow-2xl">
+            {/* Main Portrait Glassmorphic Frame */}
+            <div className="relative aspect-[3.2/4] w-full overflow-hidden rounded-3xl border border-line-hover bg-surface-card/90 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-cyan/50 hover:shadow-cyan/10">
               <Image
                 src="/images/profile/prasad.jpg"
                 alt="Prasad Nikam — Computer Science & Engineering (AI & ML) Student"
                 fill
                 priority
-                sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 370px"
-                className="object-cover object-top"
+                sizes="(max-width: 640px) 320px, (max-width: 1024px) 360px, 390px"
+                className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
               />
+
               {/* Subtle dark gradient overlay at bottom for contrast and depth */}
-              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
+
+              {/* Floating Badge inside bottom of photo */}
+              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-line/80 bg-surface-card/85 p-3 backdrop-blur-xl shadow-lg">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-xs font-semibold text-ink">Prasad Nikam</div>
+                    <div className="text-[11px] font-mono text-cyan">B.Tech CSE (AI &amp; ML)</div>
+                  </div>
+                  <div className="flex items-center gap-1 rounded-lg border border-cyan/30 bg-cyan/10 px-2.5 py-1 text-[11px] font-mono text-cyan font-bold">
+                    <Award size={12} />
+                    <span>9.54 CGPA</span>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Hero Statistics */}
