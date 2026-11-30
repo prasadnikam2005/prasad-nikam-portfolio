@@ -66,7 +66,7 @@ export const skills = [
   },
   {
     group: "Development, Testing & Tools",
-    items: ["Git", "GitHub", "Pytest", "Bandit", "Pylint", "Semgrep", "n8n", "Gmail API"],
+    items: ["Git", "GitHub", "Docker", "Pytest", "Bandit", "Pylint", "Semgrep", "n8n", "Gmail API"],
   },
 ];
 export type ExpLink = {

@@ -91,72 +91,47 @@ export function Skills() {
                   className={`flex h-full flex-col justify-between p-6 bg-surface-card/80 transition-all duration-300 ${config.accentBorder} hover:border-cyan/40 hover:shadow-xl hover:shadow-cyan/5`}
                 >
                   <div>
-                    {/* Card Header with Icon & Category Badge */}
-                    <div className="flex items-center justify-between border-b border-line pb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="rounded-xl bg-surface p-2 border border-line">
+                    {/* Card Header with Icon & Subtle Category Description */}
+                    <div className="flex items-start justify-between border-b border-line pb-4">
+                      <div className="flex items-start gap-3">
+                        <div className="rounded-xl bg-surface p-2 border border-line shrink-0 mt-0.5">
                           {config.icon}
                         </div>
-                        <h3 className="text-base font-medium text-ink">
-                          {category.group}
-                        </h3>
+                        <div>
+                          <h3 className="text-base font-medium text-ink leading-snug">
+                            {category.group}
+                          </h3>
+                          <p className="text-xs text-mute font-mono mt-0.5 italic">
+                            {config.tag}
+                          </p>
+                        </div>
                       </div>
-                      <span className="text-[10px] font-mono text-mute uppercase tracking-wider">
-                        {config.tag}
-                      </span>
                     </div>
 
                     {/* Skill Chips */}
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {category.items.map((item) => {
-                        const isFoundational =
-                          item.includes("Basic") || item.includes("Fundamentals");
-
-                        return isFoundational ? (
-                          <span
-                            key={item}
-                            className="inline-flex items-center gap-1 rounded-full border border-dashed border-line/80 bg-surface/50 px-3 py-1 text-xs text-mute transition hover:text-ink hover:border-cyan/40 hover:scale-105"
-                            title="Foundational / Academic Exposure"
-                          >
-                            <span className="h-1 w-1 rounded-full bg-slate-500" />
-                            <span>{item}</span>
-                          </span>
-                        ) : (
-                          <Badge
-                            key={item}
-                            variant="default"
-                            className="text-xs py-1 px-3 bg-surface border-line text-ink hover:border-cyan/50 hover:text-cyan hover:scale-105 transition-all duration-200"
-                          >
-                            {item}
-                          </Badge>
-                        );
-                      })}
+                      {category.items.map((item) => (
+                        <Badge
+                          key={item}
+                          variant="default"
+                          className="text-xs py-1 px-3 bg-surface border-line text-ink hover:border-cyan/50 hover:text-cyan hover:scale-105 transition-all duration-200"
+                        >
+                          {item}
+                        </Badge>
+                      ))}
                     </div>
                   </div>
 
-                  {/* Subtext note for practical scope */}
+                  {/* Card Footer with consistent count and tag */}
                   <div className="mt-5 border-t border-line/50 pt-3 text-[11px] font-mono text-mute flex items-center justify-between">
-                    <span>{category.items.length} verified technologies</span>
-                    {index < 2 && (
-                      <span className="text-cyan text-[10px] font-medium">Core Stack</span>
-                    )}
+                    <span>{category.items.length} technologies</span>
+                    <span className="text-cyan/70 text-[10px] font-mono uppercase tracking-wider">{config.tag}</span>
                   </div>
                 </SpotlightCard>
               </motion.div>
             );
           })}
         </div>
-
-        {/* Legend / Evidence Note */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-10 rounded-2xl border border-line bg-surface-card/40 p-4 text-center text-xs text-mute leading-relaxed max-w-3xl mx-auto backdrop-blur-sm"
-        >
-          Every technology listed above is grounded in practical industry projects, verified academic coursework, published research presentations, or hands-on software implementations.
-        </motion.div>
       </div>
     </section>
   );
