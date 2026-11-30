@@ -107,8 +107,11 @@ export function Hero() {
           >
             {/* Availability Badge & Location */}
             <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <Badge variant="emerald" dot className="text-[11px] sm:text-xs">
-                Open to Software Engineering &amp; Technology Opportunities
+              <Badge variant="cyan" className="text-[11px] sm:text-xs font-medium">
+                Open to Software Engineering &amp; AI/ML Roles
+              </Badge>
+              <Badge variant="emerald" dot className="text-[11px] sm:text-xs font-medium">
+                Available for Immediate Joining
               </Badge>
               <span className="inline-flex items-center gap-1 text-xs text-mute font-mono">
                 <MapPin size={13} className="text-cyan shrink-0" aria-hidden="true" />

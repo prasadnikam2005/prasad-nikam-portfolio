@@ -29,9 +29,9 @@ export function About() {
     },
     {
       icon: <Users2 className="text-emerald" size={20} aria-hidden="true" />,
-      title: "Leadership & Entrepreneurship",
+      title: "Leadership & Community",
       description:
-        "Google Student Ambassador program, AIMSS VIIT and Founder of EduPulse Guidance.",
+        "Google Student Ambassador program, AIMSS, VIT Pune and student mentorship through EduPulse Guidance.",
     },
   ];
 

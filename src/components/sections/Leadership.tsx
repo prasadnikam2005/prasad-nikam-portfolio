@@ -98,7 +98,7 @@ export function Leadership() {
                     <div className="mt-4">
                       <div className="text-[11px] font-mono text-cyan uppercase tracking-wider mb-2 font-semibold flex items-center gap-1.5">
                         <TrendingUp size={13} />
-                        <span>Profile-Reported Impact Metrics:</span>
+                        <span>Key Impact Metrics:</span>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-center">
                         {l.metrics.map((m) => (

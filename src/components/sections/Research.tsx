@@ -362,7 +362,7 @@ export function Research() {
                     International Conference on Complex Systems Modeling, Analysis &amp; Applications
                   </h4>
                   <p className="mt-1 text-xs text-mute">
-                    CHRIST (Deemed to be University) · Bengaluru, India
+                    {research.institution} · {research.location}
                   </p>
                 </div>
 

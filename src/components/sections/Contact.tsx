@@ -346,13 +346,18 @@ export function Contact() {
                     <span>Current Status</span>
                   </div>
                   <Badge variant="emerald" className="text-[10px]">
-                    Open to Opportunities
+                    Available for Immediate Joining
                   </Badge>
                 </div>
 
-                <p className="mt-3 text-xs text-mute leading-relaxed">
-                  B.Tech CSE (AI &amp; ML) student graduating in 2027. Open to internships, graduate engineering opportunities, full-time discussions, and research collaborations.
-                </p>
+                <div className="mt-3">
+                  <h4 className="text-sm font-semibold text-ink">
+                    Open to Software Engineering &amp; AI/ML Roles
+                  </h4>
+                  <p className="mt-1.5 text-xs text-mute leading-relaxed">
+                    B.Tech CSE (AI &amp; ML) student graduating in 2027. Available for Immediate Joining across internships, graduate engineering opportunities, full-time discussions, and research collaborations.
+                  </p>
+                </div>
 
                 <div className="mt-4">
                   <div className="text-[11px] font-mono text-cyan uppercase tracking-wider mb-2 font-semibold">
